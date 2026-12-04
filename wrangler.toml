@@ -1,0 +1,9 @@
+name = "phytosense-tamil-farmer-ai"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Replace with your GitHub Pages origin. Do not put the NVIDIA API key here.
+CORS_ORIGIN = "https://tamilselvan391396-prog.github.io"
+NVIDIA_MODEL = "meta/llama-3.2-11b-vision-instruct"
+NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"

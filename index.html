@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Bilingual Tamil and English plant health assistant for farmers.">
+  <title>PhytoSense – Tamil Farmer AI</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">🌱</span><span>PhytoSense<small data-i18n="tagline">Tamil Farmer AI</small></span></a>
+  <div class="top-actions">
+    <button id="langBtn" class="lang-btn" type="button" aria-label="Change language">தமிழ்</button>
+    <button id="installBtn" class="icon-btn" type="button" hidden>＋ Install</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">SMART FARMING ASSISTANT</div>
+    <h1 data-i18n="heroTitle">Healthy plants. Better harvests.</h1>
+    <p data-i18n="heroText">Take a clear photo of a leaf and get AI-assisted guidance in Tamil or English.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div><span class="step">01</span><h2 data-i18n="photoTitle">Upload a leaf photo</h2></div>
+      <span class="optional" data-i18n="required">Required</span>
+    </div>
+    <div class="upload-box" id="dropArea">
+      <div class="upload-symbol">📷</div>
+      <p class="upload-title" data-i18n="uploadPrompt">Capture or choose a leaf image</p>
+      <p class="muted" data-i18n="uploadHint">Use good light. Keep one leaf in focus.</p>
+      <div class="upload-actions">
+        <label class="button primary" for="cameraInput" data-i18n="camera">Open camera</label>
+        <label class="button secondary" for="fileInput" data-i18n="gallery">Choose from gallery</label>
+      </div>
+      <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+    </div>
+    <div id="previewWrap" class="preview-wrap" hidden>
+      <img id="preview" alt="Selected leaf preview">
+      <div class="preview-meta"><span id="fileName"></span><button id="removePhoto" class="text-button" type="button" data-i18n="remove">Remove</button></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div><span class="step">02</span><h2 data-i18n="cropTitle">About your crop</h2></div>
+      <span class="optional" data-i18n="optional">Optional</span>
+    </div>
+    <div class="form-grid">
+      <label><span data-i18n="cropLabel">Crop / plant name</span><input id="crop" type="text" maxlength="80" data-i18n-placeholder="cropPlaceholder" placeholder="e.g. Tomato, paddy, chilli"></label>
+      <label><span data-i18n="stageLabel">Growth stage</span>
+        <select id="stage">
+          <option value="" data-i18n="selectStage">Select stage</option>
+          <option value="Seedling" data-i18n="seedling">Seedling</option>
+          <option value="Vegetative" data-i18n="vegetative">Vegetative</option>
+          <option value="Flowering" data-i18n="flowering">Flowering</option>
+          <option value="Fruiting / grain filling" data-i18n="fruiting">Fruiting / grain filling</option>
+        </select>
+      </label>
+      <label class="full"><span data-i18n="locationLabel">Village / district (optional)</span><input id="location" type="text" maxlength="100" data-i18n-placeholder="locationPlaceholder" placeholder="e.g. Coimbatore, Tamil Nadu"></label>
+    </div>
+    <button id="analyseBtn" class="button primary full-button" type="button" disabled><span>✦</span><span data-i18n="analyse">Analyse leaf</span></button>
+    <p class="fine-print" data-i18n="privacy">Your photo is sent to the configured AI service for analysis. Do not upload personal or sensitive images.</p>
+  </section>
+
+  <section id="resultPanel" class="panel result-panel" hidden aria-live="polite">
+    <div class="section-heading"><div><span class="step">03</span><h2 data-i18n="resultTitle">Analysis result</h2></div><span id="resultStatus" class="status"></span></div>
+    <div id="resultText" class="result-text"></div>
+    <button id="copyBtn" class="button secondary" type="button" data-i18n="copy">Copy result</button>
+  </section>
+
+  <section class="panel ask-panel">
+    <div class="section-heading"><div><span class="step">04</span><h2 data-i18n="askTitle">Ask a farming question</h2></div></div>
+    <textarea id="question" rows="3" maxlength="1200" data-i18n-placeholder="questionPlaceholder" placeholder="Ask about crop care, watering, or visible symptoms..."></textarea>
+    <button id="askBtn" class="button secondary full-button" type="button" data-i18n="ask">Ask PhytoSense</button>
+    <div id="answer" class="answer" hidden aria-live="polite"></div>
+  </section>
+
+  <aside class="notice">
+    <strong data-i18n="importantTitle">Important</strong>
+    <p data-i18n="importantText">AI results are guidance, not a confirmed laboratory diagnosis. Check with your local agricultural officer or KVK before applying pesticides or changing treatment.</p>
+  </aside>
+</main>
+
+<footer><span>🌿 PhytoSense Tamil Farmer AI</span><span data-i18n="footer">Built for farmers • Works best with internet</span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
