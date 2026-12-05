@@ -1,5 +1,4 @@
-// Set this to your deployed Cloudflare Worker URL.
-// Example: https://phytosense-ai.YOUR-SUBDOMAIN.workers.dev
-window.PHYTOSENSE_CONFIG = {
-  workerUrl: "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE"
-};
+// No setup needed.
+// The website calls its own backend at /api (Vercel Serverless Functions).
+// The NVIDIA key lives in Vercel environment variables, never in this file.
+window.PHYTOSENSE_CONFIG = {};
